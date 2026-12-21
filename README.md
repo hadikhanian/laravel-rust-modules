@@ -1,5 +1,8 @@
 # laravel-rust-modules
 
+[![crates.io](https://img.shields.io/crates/v/laravel-rust-modules.svg)](https://crates.io/crates/laravel-rust-modules)
+[![docs.rs](https://docs.rs/laravel-rust-modules/badge.svg)](https://docs.rs/laravel-rust-modules)
+
 > Unofficial community package. Not affiliated with or endorsed by Laravel or the Laravel Rust project.
 
 A small module controller for [Laravel for Rust](https://laravel.com/rust) applications.
@@ -26,8 +29,8 @@ Not included:
 
 ## Crates
 
-- `laravel-rust-modules` — `laravel-rust` integration.
-- `laravel-rust-modules-core` — framework-independent state and registry.
+- [`laravel-rust-modules`](https://crates.io/crates/laravel-rust-modules) — [`laravel-rust`](https://crates.io/crates/laravel-rust) integration. [API documentation](https://docs.rs/laravel-rust-modules).
+- [`laravel-rust-modules-core`](https://crates.io/crates/laravel-rust-modules-core) — framework-independent state and registry. [API documentation](https://docs.rs/laravel-rust-modules-core).
 
 ## Cargo dependencies
 
