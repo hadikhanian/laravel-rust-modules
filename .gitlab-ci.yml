@@ -9,13 +9,14 @@ stages:
     - quality
     - security
 
+variables:
+    CARGO_TERM_COLOR: always
+
 default:
     image: rust:1.100-bookworm
     tags:
         - deploy
     interruptible: true
-    variables:
-        CARGO_TERM_COLOR: always
 
 quality:
     stage: quality
