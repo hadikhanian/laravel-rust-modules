@@ -2,6 +2,8 @@
 
 [![crates.io](https://img.shields.io/crates/v/laravel-rust-modules.svg)](https://crates.io/crates/laravel-rust-modules)
 [![docs.rs](https://docs.rs/laravel-rust-modules/badge.svg)](https://docs.rs/laravel-rust-modules)
+[![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
+[![MSRV](https://img.shields.io/badge/MSRV-1.99-blue.svg)](https://github.com/hadikhanian/laravel-rust-modules/blob/main/Cargo.toml)
 
 > Unofficial community package. Not affiliated with or endorsed by Laravel or the Laravel Rust project.
 
@@ -9,23 +11,41 @@ A small module controller for [Laravel for Rust](https://laravel.com/rust) appli
 
 Rust modules are compiled crates, not dynamically loaded plugins. This package controls which already-compiled module providers are registered at application boot and provides commands for managing the enabled set.
 
-## Scope
+## Capabilities
 
-- Explicit module inventory with stable names and priorities.
-- Per-deployment `modules_statuses.json`.
-- Priority-ordered provider registration.
-- `module:list`, `module:enable`, `module:disable`, and `module:seed`.
-- Seeder callbacks run for enabled modules in priority order, individually or as a group.
-- Startup validation for duplicate modules, enabled modules not present in the compiled inventory, and malformed state files.
-- Atomic, case-insensitive state persistence.
+| Capability | Status | Notes |
+|---|---|---|
+| Explicit compiled module inventory | Supported | Each module exposes a `ModuleDefinition` |
+| Per-deployment activation | Supported | `modules_statuses.json` |
+| Missing status means disabled | Supported | Matches Nwidart's default-off behavior |
+| Case-insensitive module lookup | Supported | Canonical names come from definitions |
+| Priority-ordered provider registration | Supported | Lower priority registers first; ties keep declaration order |
+| Duplicate module validation | Supported | Case-insensitive duplicate names fail startup |
+| Unknown enabled module validation | Supported | Enabled but uncompiled modules fail startup |
+| Malformed status file protection | Supported | Startup fails and the file is not overwritten |
+| Atomic status writes | Supported | Tempfile plus rename |
+| Module commands | Supported | `module:list`, `module:enable`, `module:disable` |
+| Priority-ordered module seeders | Supported | `module:seed [name]` |
+| Routes, config, events, jobs, schedules, migrations | Supported through `ServiceProvider` | The controller gates provider registration; contributions remain normal framework packages |
+| Enabled-module export for shared props | Supported | `ModuleController::enabled_names` |
+| Filesystem module discovery | Not supported | Rust modules are compiled crates |
+| Dynamic library loading | Not supported | Deliberate security and ABI boundary |
+| Runtime Cargo installation | Not supported | Dependencies resolve at compile time |
+| Scaffolding/generator command suite | Not supported | Outside this controller's scope |
+| Priority-ordered migrations | Not supported | `laravel-rust` runs migrations by filename order |
+| Inter-module dependency resolution | Not supported | Not part of the 0.1 API |
+| Activation without restart | Not supported | Provider changes take effect on the next boot |
 
-Not included:
+## Compatibility
 
-- Filesystem discovery of modules.
-- Dynamic loading.
-- Installing Cargo dependencies at runtime.
-- Scaffolding/generator commands.
-- Reordering database migrations by module priority.
+| Item | Supported range | Evidence |
+|---|---|---|
+| `laravel-rust` | `0.3.x` | Built and tested against `0.3.0` |
+| Rust | MSRV `1.99` | Tested with `1.100.1` |
+| Operating system | Linux x86_64 | Current local verification platform |
+| API stability | `0.1.x` | Pre-1.0; follow semver and release notes |
+
+The full architecture decision is in [`docs/adr/0001-module-controller.md`](https://github.com/hadikhanian/laravel-rust-modules/blob/main/docs/adr/0001-module-controller.md).
 
 ## Crates
 
@@ -108,3 +128,15 @@ Providers from enabled modules can register migrations through the normal `larav
 ## Runtime changes
 
 `module:enable` and `module:disable` update the status file. Restart the application for provider registration to change, and run the application's normal migration command after enabling modules that ship migrations.
+
+## Project
+
+- [Architecture decision](https://github.com/hadikhanian/laravel-rust-modules/blob/main/docs/adr/0001-module-controller.md)
+- [Changelog](https://github.com/hadikhanian/laravel-rust-modules/blob/main/CHANGELOG.md)
+- [Contributing](https://github.com/hadikhanian/laravel-rust-modules/blob/main/CONTRIBUTING.md)
+- [Security policy](https://github.com/hadikhanian/laravel-rust-modules/blob/main/SECURITY.md)
+- [Release process](https://github.com/hadikhanian/laravel-rust-modules/blob/main/RELEASING.md)
+
+## License
+
+Licensed under either of [Apache License, Version 2.0](https://github.com/hadikhanian/laravel-rust-modules/blob/main/LICENSE-APACHE) or [MIT License](https://github.com/hadikhanian/laravel-rust-modules/blob/main/LICENSE-MIT), at your option.

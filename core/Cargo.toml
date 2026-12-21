@@ -6,6 +6,7 @@ rust-version = "1.99"
 license = "MIT OR Apache-2.0"
 description = "Framework-independent module state and registry for laravel-rust-modules"
 repository = "https://github.com/hadikhanian/laravel-rust-modules"
+documentation = "https://docs.rs/laravel-rust-modules-core"
 readme = "README.md"
 keywords = ["laravel", "rust", "modules", "registry"]
 categories = ["web-programming"]

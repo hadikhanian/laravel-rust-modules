@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible defect in laravel-rust-modules
+title: "[bug]: "
+labels: ["bug"]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Do not include secrets, tokens, customer data, or private repository URLs.
+    - type: textarea
+      id: summary
+      attributes:
+          label: Summary
+          description: What went wrong?
+      validations:
+          required: true
+    - type: textarea
+      id: reproduction
+      attributes:
+          label: Minimal reproduction
+          description: Code, status files, and exact commands needed to reproduce.
+      validations:
+          required: true
+    - type: textarea
+      id: expected
+      attributes:
+          label: Expected behavior
+      validations:
+          required: true
+    - type: input
+      id: versions
+      attributes:
+          label: Versions
+          description: laravel-rust-modules, laravel-rust, Rust, and operating system.
+      validations:
+          required: true
+    - type: textarea
+      id: logs
+      attributes:
+          label: Sanitized output
+          description: Relevant test or command output with secrets removed.
+      validations:
+          required: false

@@ -3,6 +3,8 @@
 //! This crate has no dependency on `laravel-rust`. Applications that need provider
 //! registration and console commands should use `laravel-rust-modules`.
 
+#![forbid(unsafe_code)]
+
 mod error;
 mod metadata;
 mod registry;
