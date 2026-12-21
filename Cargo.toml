@@ -1,0 +1,24 @@
+[workspace]
+members = ["core"]
+resolver = "3"
+
+[package]
+name = "laravel-rust-modules"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT OR Apache-2.0"
+description = "Unofficial modular controller for Laravel Rust applications"
+repository = "https://github.com/hadikhanian/laravel-rust-modules"
+readme = "README.md"
+keywords = ["laravel", "rust", "modules", "controller"]
+categories = ["web-programming"]
+include = ["src/**", "tests/**", "Cargo.toml", "README.md", "LICENSE-*"]
+
+[dependencies]
+laravel-rust = { version = "0.3", default-features = false }
+laravel-rust-modules-core = { version = "0.1.0", path = "core" }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

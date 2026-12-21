@@ -1,0 +1,17 @@
+[package]
+name = "laravel-rust-modules-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT OR Apache-2.0"
+description = "Framework-independent module state and registry for laravel-rust-modules"
+repository = "https://github.com/hadikhanian/laravel-rust-modules"
+readme = "README.md"
+keywords = ["laravel", "rust", "modules", "registry"]
+categories = ["web-programming"]
+include = ["src/**", "tests/**", "Cargo.toml", "README.md"]
+
+[dependencies]
+serde_json = "1"
+tempfile = "3"
+thiserror = "2"
