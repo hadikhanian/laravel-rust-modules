@@ -13,10 +13,13 @@ variables:
     CARGO_TERM_COLOR: always
 
 default:
-    image: rust:1.100-bookworm
+    # The current shared runner uses the shell executor, so it must provide Rust
+    # and a C toolchain for the gitlab-runner user.
     tags:
         - deploy
     interruptible: true
+    before_script:
+        - source "$HOME/.cargo/env"
 
 quality:
     stage: quality
