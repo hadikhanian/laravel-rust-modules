@@ -1,0 +1,34 @@
+workflow:
+    rules:
+        - if: $CI_PIPELINE_SOURCE == "push"
+        - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+        - if: $CI_PIPELINE_SOURCE == "schedule"
+        - if: $CI_PIPELINE_SOURCE == "web"
+
+stages:
+    - quality
+    - security
+
+default:
+    image: rust:1.100-bookworm
+    tags:
+        - deploy
+    interruptible: true
+    variables:
+        CARGO_TERM_COLOR: always
+
+quality:
+    stage: quality
+    script:
+        - cargo fmt --all --check
+        - cargo clippy --workspace --all-targets -- -D warnings
+        - cargo test --workspace
+        - RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps
+
+security:
+    stage: security
+    script:
+        - cargo generate-lockfile
+        - cargo install cargo-audit cargo-deny --locked
+        - cargo audit
+        - cargo deny check

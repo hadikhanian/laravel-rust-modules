@@ -1,5 +1,6 @@
 # laravel-rust-modules
 
+[![CI](https://github.com/hadikhanian/laravel-rust-modules/actions/workflows/ci.yml/badge.svg)](https://github.com/hadikhanian/laravel-rust-modules/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/laravel-rust-modules.svg)](https://crates.io/crates/laravel-rust-modules)
 [![docs.rs](https://docs.rs/laravel-rust-modules/badge.svg)](https://docs.rs/laravel-rust-modules)
 [![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
