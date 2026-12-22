@@ -43,10 +43,10 @@ This is an original Rust implementation designed around Laravel for Rust's `Serv
 
 | Item | Supported range | Evidence |
 |---|---|---|
-| `laravel-rust` | `0.3.x` | Built and tested against `0.3.0` |
+| `laravel-rust` | `0.4.x` | Built and tested against `0.4.0` |
 | Rust | MSRV `1.99` | Tested with `1.100.1` |
 | Operating system | Linux x86_64 | Current local verification platform |
-| API stability | `0.1.x` | Pre-1.0; follow semver and release notes |
+| API stability | `0.2.x` | Pre-1.0; follow semver and release notes |
 
 The full architecture decision is in [`docs/adr/0001-module-controller.md`](https://github.com/hadikhanian/laravel-rust-modules/blob/main/docs/adr/0001-module-controller.md).
 
