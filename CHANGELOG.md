@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project follows Semantic Versioning.
 
+## [0.3.0] - 2026-12-22
+
+### Changed
+
+- Require `laravel-rust` 0.5. No source changes were needed: the controller compiles and passes its full suite against 0.5.0.
+
 ## [0.2.0] - 2026-12-22
 
 ### Changed
