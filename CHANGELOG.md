@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project follows Semantic Versioning.
 
+## [0.4.2] - 2026-12-23
+
+### Changed
+
+- Both crates set `homepage`, so the repository link appears as the Homepage on their crates.io pages. `laravel-rust-modules-core` is 0.2.1 for the same metadata change; no code changed.
+
 ## [0.4.1] - 2026-12-23
 
 ### Changed
