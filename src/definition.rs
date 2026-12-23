@@ -40,6 +40,17 @@ impl ModuleDefinition {
         self
     }
 
+    /// Declare the modules that must be compiled and enabled for this one to run.
+    ///
+    /// The controller rejects an inventory whose requirements are unknown or
+    /// form a cycle, refuses to enable a module while a requirement is
+    /// disabled, and refuses to disable a module that an enabled module needs.
+    #[must_use]
+    pub const fn requires(mut self, requires: &'static [&'static str]) -> Self {
+        self.metadata = self.metadata.with_requires(requires);
+        self
+    }
+
     /// Module metadata.
     #[must_use]
     pub const fn metadata(&self) -> ModuleMetadata {

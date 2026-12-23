@@ -54,6 +54,31 @@ pub enum Error {
         #[source]
         source: io::Error,
     },
+
+    /// A module requires a module that is not compiled into the application.
+    #[error("module `{module}` requires `{required}`, which is not compiled into this application")]
+    UnknownRequirement {
+        module: &'static str,
+        required: &'static str,
+    },
+
+    /// Module requirements form a cycle, so no module in it can ever start.
+    #[error("module requirements form a cycle: {cycle}")]
+    RequirementCycle { cycle: String },
+
+    /// A module is enabled while one of its requirements is disabled.
+    #[error("module `{module}` requires `{required}`, which is disabled")]
+    UnmetRequirement {
+        module: &'static str,
+        required: &'static str,
+    },
+
+    /// An enabled module requires this module, so it cannot be disabled.
+    #[error("module `{module}` is required by enabled module `{required_by}`")]
+    RequiredByEnabledModule {
+        module: &'static str,
+        required_by: &'static str,
+    },
 }
 
 /// Result type for this crate.

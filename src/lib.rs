@@ -39,7 +39,8 @@ mod definition;
 mod provider;
 
 pub use laravel_rust_modules_core::{
-    Error, MODULES_STATUSES_FILE, ModuleMetadata, ModuleRegistry, Result,
+    Diagnosis, Error, Finding, Level, MODULES_STATUSES_FILE, ModuleMetadata, ModuleRegistry,
+    Result, diagnose,
 };
 
 pub use controller::ModuleController;

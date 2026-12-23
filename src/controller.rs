@@ -14,7 +14,7 @@ type Seeders = HashMap<&'static str, Seeder>;
 /// Validated module inventory and its enabled state.
 ///
 /// Clones share the same state snapshot and status-file path.
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ModuleController {
     registry: ModuleRegistry,
     registrations: Arc<Registrations>,
@@ -28,8 +28,27 @@ impl ModuleController {
         modules: impl IntoIterator<Item = ModuleDefinition>,
     ) -> Result<Self> {
         let modules: Vec<_> = modules.into_iter().collect();
-        let metadata: Vec<ModuleMetadata> =
-            modules.iter().map(ModuleDefinition::metadata).collect();
+        let registry = ModuleRegistry::load(path, metadata(&modules))?;
+
+        Ok(Self::assemble(registry, &modules))
+    }
+
+    /// Build a controller that keeps activation state in memory.
+    ///
+    /// Only the named modules are enabled. No status file is read or written,
+    /// so tests do not need a temporary directory and cannot leak state between
+    /// runs.
+    pub fn for_testing(
+        modules: impl IntoIterator<Item = ModuleDefinition>,
+        enabled: &[&str],
+    ) -> Result<Self> {
+        let modules: Vec<_> = modules.into_iter().collect();
+        let registry = ModuleRegistry::in_memory(metadata(&modules), enabled)?;
+
+        Ok(Self::assemble(registry, &modules))
+    }
+
+    fn assemble(registry: ModuleRegistry, modules: &[ModuleDefinition]) -> Self {
         let registrations = modules
             .iter()
             .map(|module| (module.metadata().name(), module.register))
@@ -43,11 +62,11 @@ impl ModuleController {
             })
             .collect();
 
-        Ok(Self {
-            registry: ModuleRegistry::load(path, metadata)?,
+        Self {
+            registry,
             registrations: Arc::new(registrations),
             seeders: Arc::new(seeders),
-        })
+        }
     }
 
     /// The underlying module registry.
@@ -59,6 +78,12 @@ impl ModuleController {
     /// Every compiled module, ordered by priority.
     pub fn modules(&self) -> impl ExactSizeIterator<Item = &ModuleMetadata> {
         self.registry.modules()
+    }
+
+    /// Canonical names of the modules an enabled module requires.
+    #[must_use]
+    pub fn requirements(&self, name: &str) -> Vec<&'static str> {
+        self.registry.requirements(name)
     }
 
     /// Register providers for enabled modules, ordered by priority.
@@ -106,10 +131,16 @@ impl ModuleController {
             })
     }
 
-    /// Enable or disable a module and atomically persist the change.
+    /// Enable or disable a module and persist the change.
     ///
-    /// The provider set changes after the application restarts.
+    /// Enabling is refused while a requirement is disabled, and disabling is
+    /// refused while an enabled module requires it. The provider set changes
+    /// after the application restarts.
     pub fn set_enabled(&self, name: &str, enabled: bool) -> Result<()> {
         self.registry.set_enabled(name, enabled)
     }
+}
+
+fn metadata(modules: &[ModuleDefinition]) -> Vec<ModuleMetadata> {
+    modules.iter().map(ModuleDefinition::metadata).collect()
 }

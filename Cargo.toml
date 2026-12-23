@@ -4,7 +4,7 @@ resolver = "3"
 
 [package]
 name = "laravel-rust-modules"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT OR Apache-2.0"
@@ -14,11 +14,12 @@ documentation = "https://docs.rs/laravel-rust-modules"
 readme = "README.md"
 keywords = ["laravel", "rust", "modules", "controller"]
 categories = ["web-programming"]
-include = ["src/**", "tests/**", "Cargo.toml", "README.md", "LICENSE-*"]
+include = ["src/**", "tests/**", "Cargo.toml", "README.md", "README.fa.md", "LICENSE-*"]
 
 [dependencies]
 laravel-rust = { version = "0.5", default-features = false }
-laravel-rust-modules-core = { version = "0.1.0", path = "core" }
+laravel-rust-modules-core = { version = "0.2.0", path = "core" }
+serde_json = "1"
 
 [dev-dependencies]
 tempfile = "3"

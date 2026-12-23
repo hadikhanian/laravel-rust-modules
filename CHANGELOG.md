@@ -4,6 +4,29 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project follows Semantic Versioning.
 
+## [0.4.0] - 2026-12-23
+
+### Added
+
+- Module requirements: `ModuleDefinition::requires(&[...])` and `ModuleMetadata::with_requires`. Unknown requirements and cycles fail at load, and a cycle is reported by path.
+- Requirement-aware activation: `module:enable` refuses while a requirement is disabled, and `module:disable` refuses while another enabled module requires the module. A refused change leaves the status file untouched.
+- `module:doctor [--path <file>] [--json]`: compares a status file with the compiled inventory and reports every problem instead of the first. Exits non-zero on an error-level finding, so it can gate a deploy or a CI step.
+- `diagnose(path, inventory)` and the `Diagnosis`, `Finding`, and `Level` types in both crates, for checking a status file without starting the application.
+- `module:list --json` and `--only=enabled|disabled`, and a `requires` column in the text output.
+- `ModuleController::for_testing(inventory, &["Billing"])` and `ModuleRegistry::in_memory`: activation state in the process, no status file read or written.
+- Stable finding codes for machine-readable reports.
+
+### Changed
+
+- `ModuleRegistry::path()` returns `Option<&Path>`, `None` for an in-memory registry.
+- `ModuleController` implements `Debug`.
+- `module:doctor` writes its whole report to stdout, including warnings, so output can be redirected; the exit code reports the failure.
+- `laravel-rust-modules-core` is now 0.2.0: `ModuleRegistry::path` and four new `Error` variants are breaking changes.
+
+### Compatibility
+
+- Requires `laravel-rust` 0.5. Built and tested against 0.5.0.
+
 ## [0.3.0] - 2026-12-22
 
 ### Changed

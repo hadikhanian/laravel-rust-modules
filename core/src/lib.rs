@@ -5,10 +5,12 @@
 
 #![forbid(unsafe_code)]
 
+mod diagnose;
 mod error;
 mod metadata;
 mod registry;
 
+pub use diagnose::{Diagnosis, Finding, Level, diagnose};
 pub use error::{Error, Result};
 pub use metadata::ModuleMetadata;
 pub use registry::ModuleRegistry;
