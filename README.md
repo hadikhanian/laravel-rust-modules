@@ -8,9 +8,7 @@
 
 [فارسی](https://github.com/hadikhanian/laravel-rust-modules/blob/main/README.fa.md)
 
-> Unofficial community package. Not affiliated with or endorsed by Laravel or the Laravel Rust project.
-
-A small module controller for [Laravel for Rust](https://laravel.com/rust) applications.
+A module controller for [Laravel for Rust](https://laravel.com/rust) applications: compiled module crates, per-deployment activation, module requirements, and `module:*` commands.
 
 Rust modules are compiled crates, not dynamically loaded plugins. This package controls which already-compiled module providers are registered at application boot, validates the module inventory and its requirements, and provides commands for managing the enabled set.
 

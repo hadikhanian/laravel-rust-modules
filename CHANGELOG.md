@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project follows Semantic Versioning.
 
+## [0.4.1] - 2026-12-23
+
+### Changed
+
+- The README opens with what the package does instead of a disclaimer block.
+- The crates.io description states the capability list, so the search result explains the package. `modular` joins the keywords.
+- "Unofficial" is no longer in the description; the README keeps the provenance note about the package the idea came from.
+
 ## [0.4.0] - 2026-12-23
 
 ### Added

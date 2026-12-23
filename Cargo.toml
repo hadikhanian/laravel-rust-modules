@@ -4,15 +4,15 @@ resolver = "3"
 
 [package]
 name = "laravel-rust-modules"
-version = "0.4.0"
+version = "0.4.1"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT OR Apache-2.0"
-description = "Unofficial modular controller for Laravel Rust applications"
+description = "Modules for Laravel Rust applications: compiled module crates, per-deployment activation, module requirements, seeders, diagnostics, and module:* commands"
 repository = "https://github.com/hadikhanian/laravel-rust-modules"
 documentation = "https://docs.rs/laravel-rust-modules"
 readme = "README.md"
-keywords = ["laravel", "rust", "modules", "controller"]
+keywords = ["laravel", "rust", "modules", "modular", "controller"]
 categories = ["web-programming"]
 include = ["src/**", "tests/**", "Cargo.toml", "README.md", "README.fa.md", "LICENSE-*"]
 
