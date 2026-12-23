@@ -14,6 +14,12 @@ Rust modules are compiled crates, not dynamically loaded plugins. This package c
 
 This is an original Rust implementation designed around Laravel for Rust's `ServiceProvider` lifecycle. The general idea of runtime module activation is inspired by [`nwidart/laravel-modules`](https://github.com/nwidart/laravel-modules); no PHP code was copied or translated, and there is no affiliation or endorsement.
 
+## Install
+
+```bash
+cargo add laravel-rust-modules
+```
+
 ## Capabilities
 
 | Capability | Status | Notes |
