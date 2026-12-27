@@ -72,7 +72,7 @@ The cost is honest and worth stating: there is no `module:make`, no per-module v
 | `laravel-rust` | see `Cargo.toml` | Built and tested against the version in the manifest |
 | Rust | MSRV `1.99` | Tested with `1.100.1` |
 | Operating system | Linux x86_64 | Current local verification platform |
-| API stability | `0.4.x` | Pre-1.0; follow semver and release notes |
+| API stability | `0.5.x` | Pre-1.0; follow semver and release notes |
 
 Framework versions are not repeated here on purpose: the manifest is the single source of truth, so a release cannot leave the README quoting a stale range.
 
